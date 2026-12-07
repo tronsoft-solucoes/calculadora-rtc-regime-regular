@@ -7,6 +7,11 @@ FROM eclipse-temurin:25-jdk-noble AS build
 
 WORKDIR /src
 
+# mvnw baixa maven-wrapper.jar se ele nao estiver no repositorio, e o JDK nao traz curl nem wget.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
 COPY flyway flyway
